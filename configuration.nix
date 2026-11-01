@@ -66,6 +66,7 @@
       steamcmd
       fh
       libnotify
+      libgpg-error
     ])
     ++ (with pkgs-unstable; [
       #ollama-cuda

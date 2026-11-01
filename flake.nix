@@ -17,7 +17,13 @@
     };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     xremap-flake.url = "github:xremap/nix-flake";
-    zen.url = "github:0xc000022070/zen-browser-flake";
+    zen= {
+    url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
     #nixvim.url = "github:GildedSeraphim/nixvim-2";
 
     neovim.url = "github:GildedSeraphim/nvim";

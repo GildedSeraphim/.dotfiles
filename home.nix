@@ -30,6 +30,7 @@ in {
     ./hm
     ./scripts.nix
     ./stylix.nix
+    inputs.zen.homeModules.beta
   ];
 
   programs.git = {
@@ -49,10 +50,8 @@ in {
   home.packages =
     (with pkgs; [
       lazygit
-      codeberg-cli
       gimp
       tree
-      inputs.zen.packages.${system}.default
       hyprcursor
       brightnessctl
       pavucontrol
@@ -73,7 +72,7 @@ in {
 
       nautilus
 
-      zotero
+#zotero
       calibre
 
       wine
@@ -108,4 +107,17 @@ in {
 
   fonts.fontconfig.enable = true;
   programs.home-manager.enable = true;
+
+  programs.zen-browser = {
+    enable = true;
+    setAsDefaultBrowser = true;
+    profiles.default = {
+      sine.enable = true;
+      sine.mods = [
+        "Arc 2.0"
+      ];
+    };
+  };
 }
+
+

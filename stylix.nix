@@ -70,6 +70,7 @@ in {
     librewolf.profileNames = ["default"];
     nixvim.enable = true;
   };
+  stylix.targets.zen-browser.profileNames = [ "default" ];
 
   colorScheme = {
     slug = "${theme}";

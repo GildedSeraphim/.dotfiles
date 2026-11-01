@@ -89,7 +89,6 @@ in
     cliphist
     grimblast
     hyprshade
-    hyprland-qtutils
   ];
 
   services.swayosd.enable = true;
