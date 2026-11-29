@@ -3,11 +3,13 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   inherit (lib) mkIf mkEnableOption;
 
   cfg = config.opt.services.nvidia;
-in {
+in
+{
   options.opt.services.nvidia.enable = mkEnableOption "nvidia";
   config = mkIf cfg.enable {
     nixpkgs.config.nvidia.acceptLicense = true;
@@ -17,7 +19,7 @@ in {
       enable32Bit = true;
     };
 
-    services.xserver.videoDrivers = ["nvidia"];
+    services.xserver.videoDrivers = [ "nvidia" ];
 
     hardware.nvidia = {
       prime = {

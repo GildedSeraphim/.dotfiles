@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   nixpkgs.config.nvidia.acceptLicense = true;
   hardware.graphics = {
     enable = true;
@@ -29,7 +30,7 @@
     libGL
   ];
 
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
     forceFullCompositionPipeline = true;

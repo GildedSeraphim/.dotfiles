@@ -20,9 +20,20 @@ let
   # concatenation on every single bind.
 
   # hl.bind(key, dispatcher)
-  bind = key: action: { _args = [ key (lua action) ]; };
+  bind = key: action: {
+    _args = [
+      key
+      (lua action)
+    ];
+  };
   # hl.bind(key, dispatcher, flags) -- e.g. mouse binds need { mouse = true; }
-  bindf = key: action: flags: { _args = [ key (lua action) flags ]; };
+  bindf = key: action: flags: {
+    _args = [
+      key
+      (lua action)
+      flags
+    ];
+  };
 
   # hl.dsp.exec_cmd(cmd) -- use INSIDE a bind (returns a dispatcher closure)
   exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
@@ -31,25 +42,60 @@ let
   execNow = cmd: ''hl.exec_cmd("${cmd}")'';
 
   focusdr = dir: ''hl.dsp.focus({ direction = "${dir}" })'';
-  gotoWs = n: ''hl.dsp.focus({ workspace = ${toString n} })'';
-  moveWsSilent = n: ''hl.dsp.window.move({ workspace = ${toString n}, follow = false })'';
+  gotoWs = n: "hl.dsp.focus({ workspace = ${toString n} })";
+  moveWsSilent = n: "hl.dsp.window.move({ workspace = ${toString n}, follow = false })";
 
   # hl.on("hyprland.start", function() ... end)
-  onStart = body: { _args = [ "hyprland.start" (lua "function() ${body} end") ]; };
+  onStart = body: {
+    _args = [
+      "hyprland.start"
+      (lua "function() ${body} end")
+    ];
+  };
 
   # mod+1..mod+0 -> workspaces 1..10 (matches your original numbering,
   # where mod+0 goes to workspace 10)
   workspaces = [
-    { key = "1"; n = 1; }
-    { key = "2"; n = 2; }
-    { key = "3"; n = 3; }
-    { key = "4"; n = 4; }
-    { key = "5"; n = 5; }
-    { key = "6"; n = 6; }
-    { key = "7"; n = 7; }
-    { key = "8"; n = 8; }
-    { key = "9"; n = 9; }
-    { key = "0"; n = 10; }
+    {
+      key = "1";
+      n = 1;
+    }
+    {
+      key = "2";
+      n = 2;
+    }
+    {
+      key = "3";
+      n = 3;
+    }
+    {
+      key = "4";
+      n = 4;
+    }
+    {
+      key = "5";
+      n = 5;
+    }
+    {
+      key = "6";
+      n = 6;
+    }
+    {
+      key = "7";
+      n = 7;
+    }
+    {
+      key = "8";
+      n = 8;
+    }
+    {
+      key = "9";
+      n = 9;
+    }
+    {
+      key = "0";
+      n = 10;
+    }
   ];
 
   # Your custom bezier + the 16 animation leaves you had defined.
@@ -59,22 +105,93 @@ let
   # on without having to re-author this whole block.
   animCurve = "easeOutQuart";
   animEntries = [
-    { leaf = "global"; speed = 5; bezier = "default"; }
-    { leaf = "border"; speed = 5; bezier = animCurve; }
-    { leaf = "windows"; speed = 3; bezier = animCurve; }
-    { leaf = "windowsIn"; speed = 3; bezier = animCurve; style = "slide"; }
-    { leaf = "windowsOut"; speed = 3; bezier = animCurve; style = "slide"; }
-    { leaf = "windowsMove"; speed = 3; bezier = animCurve; style = "slide"; }
-    { leaf = "layers"; speed = 3; bezier = animCurve; }
-    { leaf = "layersIn"; speed = 3; bezier = animCurve; style = "fade"; }
-    { leaf = "layersOut"; speed = 3; bezier = animCurve; style = "fade"; }
-    { leaf = "fade"; speed = 3; bezier = animCurve; }
-    { leaf = "fadeIn"; speed = 3; bezier = animCurve; }
-    { leaf = "fadeOut"; speed = 3; bezier = animCurve; }
-    { leaf = "fadeLayersIn"; speed = 3; bezier = animCurve; }
-    { leaf = "fadeLayersOut"; speed = 3; bezier = animCurve; }
-    { leaf = "workspaces"; speed = 5; bezier = animCurve; style = "slide"; }
-    { leaf = "specialWorkspace"; speed = 5; bezier = animCurve; style = "slidevert"; }
+    {
+      leaf = "global";
+      speed = 5;
+      bezier = "default";
+    }
+    {
+      leaf = "border";
+      speed = 5;
+      bezier = animCurve;
+    }
+    {
+      leaf = "windows";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "windowsIn";
+      speed = 3;
+      bezier = animCurve;
+      style = "slide";
+    }
+    {
+      leaf = "windowsOut";
+      speed = 3;
+      bezier = animCurve;
+      style = "slide";
+    }
+    {
+      leaf = "windowsMove";
+      speed = 3;
+      bezier = animCurve;
+      style = "slide";
+    }
+    {
+      leaf = "layers";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "layersIn";
+      speed = 3;
+      bezier = animCurve;
+      style = "fade";
+    }
+    {
+      leaf = "layersOut";
+      speed = 3;
+      bezier = animCurve;
+      style = "fade";
+    }
+    {
+      leaf = "fade";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "fadeIn";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "fadeOut";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "fadeLayersIn";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "fadeLayersOut";
+      speed = 3;
+      bezier = animCurve;
+    }
+    {
+      leaf = "workspaces";
+      speed = 5;
+      bezier = animCurve;
+      style = "slide";
+    }
+    {
+      leaf = "specialWorkspace";
+      speed = 5;
+      bezier = animCurve;
+      style = "slidevert";
+    }
   ];
 in
 {
@@ -187,10 +304,25 @@ in
         # "HDMI-A-1,2560x1440@60.00,-2560x0,auto"
         # "DP-3,2560x1440@144,2560x0,auto"
         # "Unknown-1,630x350,-2560x-1440,auto"
-        { output = "eDP-1"; mode = "3840x2400@60"; position = "0x0"; scale = "auto"; }
-        { output = "DP-1"; mode = "2560x1440@144.00"; position = "0x0"; scale = "auto"; }
+        {
+          output = "eDP-1";
+          mode = "3840x2400@60";
+          position = "0x0";
+          scale = "auto";
+        }
+        {
+          output = "DP-1";
+          mode = "2560x1440@144.00";
+          position = "0x0";
+          scale = "auto";
+        }
         # "eDP-1, disabled"
-        { output = "HDMI-A-1"; mode = "1280x1024@60"; position = "-1280x0"; scale = "auto"; }
+        {
+          output = "HDMI-A-1";
+          mode = "1280x1024@60";
+          position = "-1280x0";
+          scale = "auto";
+        }
       ];
 
       # -----------------------------------------------------------------
@@ -241,11 +373,32 @@ in
       # above, old syntax) was also dropped as dead weight.
 
       gesture = [
-        { fingers = 3; direction = "horizontal"; action = "workspace"; }
+        {
+          fingers = 3;
+          direction = "horizontal";
+          action = "workspace";
+        }
       ];
 
       curve = [
-        { _args = [ animCurve { type = "bezier"; points = [ [ 0.25 1 ] [ 0.5 1 ] ]; } ]; }
+        {
+          _args = [
+            animCurve
+            {
+              type = "bezier";
+              points = [
+                [
+                  0.25
+                  1
+                ]
+                [
+                  0.5
+                  1
+                ]
+              ];
+            }
+          ];
+        }
       ];
       animation = map (a: a // { enabled = true; }) animEntries;
 
@@ -267,58 +420,57 @@ in
       # Binds. bindm is gone as a separate concept -- mouse binds are just
       # hl.bind() calls with a mouse:NNN key and { mouse = true } flag.
       # -----------------------------------------------------------------
-      bind =
-        [
-          (bind "${mod} + B" (exec "zen-beta"))
-          (bind "${mod} + Return" (exec "ghostty"))
-          (bind "${mod} + R" (exec "rofi -show drun"))
-          (bind "${mod} + SHIFT + R" (exec "rofi -show run"))
-          (bind "${mod} + F" ''hl.dsp.window.float({ action = "toggle" })'')
-          (bind "${mod} + SHIFT + F" ''hl.dsp.window.fullscreen({ mode = 0 })'')
-          (bind "${mod} + Q" ''hl.dsp.window.close()'')
-          (bind "${mod} + W" (exec "mako"))
-          (bind "${mod} + SHIFT + L" (exec "hyprlock"))
-          (bind "${mod} + D" (exec "legcord"))
-          (bind "${mod} + K" (exec "hyprctl kill"))
-          # (bind "${mod} + TAB" ...) -- "overview:toggle" was already
-          # disabled in your original and I couldn't confirm a lua
-          # equivalent; left out rather than guess.
-          (bind "${mod} + C" (exec "rofi -show calc"))
-          (bind "${mod} + SHIFT + C" (exec "qalculate-gtk"))
+      bind = [
+        (bind "${mod} + B" (exec "zen-beta"))
+        (bind "${mod} + Return" (exec "ghostty"))
+        (bind "${mod} + R" (exec "rofi -show drun"))
+        (bind "${mod} + SHIFT + R" (exec "rofi -show run"))
+        (bind "${mod} + F" ''hl.dsp.window.float({ action = "toggle" })'')
+        (bind "${mod} + SHIFT + F" "hl.dsp.window.fullscreen({ mode = 0 })")
+        (bind "${mod} + Q" "hl.dsp.window.close()")
+        (bind "${mod} + W" (exec "mako"))
+        (bind "${mod} + SHIFT + L" (exec "hyprlock"))
+        (bind "${mod} + D" (exec "legcord"))
+        (bind "${mod} + K" (exec "hyprctl kill"))
+        # (bind "${mod} + TAB" ...) -- "overview:toggle" was already
+        # disabled in your original and I couldn't confirm a lua
+        # equivalent; left out rather than guess.
+        (bind "${mod} + C" (exec "rofi -show calc"))
+        (bind "${mod} + SHIFT + C" (exec "qalculate-gtk"))
 
-          (bind "${mod} + T" (exec "hyprshade toggle ./greyscale.glsl"))
+        (bind "${mod} + T" (exec "hyprshade toggle ./greyscale.glsl"))
 
-          (bind "${mod} + G" (exec "glava"))
-          (bind "${mod} + SHIFT + G" (exec "pkill glava-vis && pkill glava"))
-          (bind "${mod} + V" (exec "cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+        (bind "${mod} + G" (exec "glava"))
+        (bind "${mod} + SHIFT + G" (exec "pkill glava-vis && pkill glava"))
+        (bind "${mod} + V" (exec "cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
-          (bind "${mod} + O" (exec "obsidian"))
-          (bind "${mod} + M" (exec "handy --toggle-transcription"))
+        (bind "${mod} + O" (exec "obsidian"))
+        (bind "${mod} + M" (exec "handy --toggle-transcription"))
 
-          (bind "Control_L + SHIFT + S" (exec "grimblast copy area --freeze"))
-          (bind "Control_L + ALT + S" (exec "grimblast --notify --cursor save screen"))
+        (bind "Control_L + SHIFT + S" (exec "grimblast copy area --freeze"))
+        (bind "Control_L + ALT + S" (exec "grimblast --notify --cursor save screen"))
 
-          (bind "${mod} + h" (focusdr "left"))
-          (bind "${mod} + l" (focusdr "right"))
-          (bind "${mod} + k" (focusdr "up"))
-          (bind "${mod} + j" (focusdr "down"))
+        (bind "${mod} + h" (focusdr "left"))
+        (bind "${mod} + l" (focusdr "right"))
+        (bind "${mod} + k" (focusdr "up"))
+        (bind "${mod} + j" (focusdr "down"))
 
-          (bind "${mod} + S" ''hl.dsp.workspace.toggle_special("magic")'')
-          (bind "${mod} + SHIFT + S" ''hl.dsp.window.move({ workspace = "special:magic" })'')
+        (bind "${mod} + S" ''hl.dsp.workspace.toggle_special("magic")'')
+        (bind "${mod} + SHIFT + S" ''hl.dsp.window.move({ workspace = "special:magic" })'')
 
-          (bind "XF86MonBrightnessUp" (exec "brightnessctl s +5%"))
-          (bind "XF86MonBrightnessDown" (exec "brightnessctl s 5%-"))
+        (bind "XF86MonBrightnessUp" (exec "brightnessctl s +5%"))
+        (bind "XF86MonBrightnessDown" (exec "brightnessctl s 5%-"))
 
-          (bind "${mod} + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
-          (bind "${mod} + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
-        ]
-        ++ (map (w: bind "${mod} + ${w.key}" (gotoWs w.n)) workspaces)
-        ++ (map (w: bind "${mod} + SHIFT + ${w.key}" (moveWsSilent w.n)) workspaces)
-        ++ [
-          (bindf "${mod} + mouse:272" ''hl.dsp.window.drag()'' { mouse = true; })
-          (bindf "${mod} + mouse:273" ''hl.dsp.window.resize()'' { mouse = true; })
-          (bindf "${mod} + ALT + mouse:272" ''hl.dsp.window.resize()'' { mouse = true; })
-        ];
+        (bind "${mod} + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
+        (bind "${mod} + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
+      ]
+      ++ (map (w: bind "${mod} + ${w.key}" (gotoWs w.n)) workspaces)
+      ++ (map (w: bind "${mod} + SHIFT + ${w.key}" (moveWsSilent w.n)) workspaces)
+      ++ [
+        (bindf "${mod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
+        (bindf "${mod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
+        (bindf "${mod} + ALT + mouse:272" "hl.dsp.window.resize()" { mouse = true; })
+      ];
     };
   };
 }

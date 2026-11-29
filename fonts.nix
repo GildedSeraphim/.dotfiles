@@ -3,7 +3,8 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   fonts = {
     fontDir.enable = true;
     packages = with pkgs; [

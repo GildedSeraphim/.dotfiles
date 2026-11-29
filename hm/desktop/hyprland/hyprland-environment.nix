@@ -2,7 +2,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   home = {
     sessionVariables = {
       GBM_BACKEND = "nvidia-drm";

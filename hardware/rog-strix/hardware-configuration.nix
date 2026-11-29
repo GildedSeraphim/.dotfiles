@@ -7,15 +7,21 @@
   pkgs,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["xhci_pci" "nvme" "ahci" "usbhid"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
-  boot.extraModulePackages = [];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "nvme"
+    "ahci"
+    "usbhid"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/9b56ef43-dd86-45a4-ae93-d3a711a87039";
@@ -25,11 +31,14 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/37CA-E8DF";
     fsType = "vfat";
-    options = ["fmask=0077" "dmask=0077"];
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/fd0c9b7e-b1fc-4815-b255-d1f39ec7fe55";}
+    { device = "/dev/disk/by-uuid/fd0c9b7e-b1fc-4815-b255-d1f39ec7fe55"; }
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

@@ -1,12 +1,14 @@
-{config, ...}: let
+{ config, ... }:
+let
   wal = config.stylix.image;
-in {
+in
+{
   services.hyprpaper = {
     enable = true;
     settings = {
       ipc = "on";
       splash = false;
-      preload = ["${wal}"];
+      preload = [ "${wal}" ];
       wallpaper = [
         ",${wal}"
       ];

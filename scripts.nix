@@ -3,7 +3,8 @@
   pkgs,
   system,
   ...
-}: {
+}:
+{
   home.packages = [
     (pkgs.writeShellApplication {
       name = "spot";

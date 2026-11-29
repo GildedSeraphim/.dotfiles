@@ -4,7 +4,8 @@
   lib,
   stylix,
   ...
-}: {
+}:
+{
   programs.rofi.enable = true;
   stylix.targets.rofi.enable = true;
   xdg.configFile."rofi/config.rasi".text = with config.lib.stylix.colors; ''

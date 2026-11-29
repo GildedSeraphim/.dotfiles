@@ -3,7 +3,8 @@
   pkgs-unstable,
   inputs,
   ...
-}: let
+}:
+let
   # reaperfm =
   #   pkgs.runCommand "reaper" {
   #     buildInputs = [pkgs.makeWrapper];
@@ -22,7 +23,8 @@
   #     makeWrapper ${pkgs.reaper}/bin/reaper $out/bin/reaper \
   #       --set GDK_BACKEND x11 \
   #   '';
-in {
+in
+{
   home.username = "sn";
   home.homeDirectory = "/home/sn";
 
@@ -72,7 +74,7 @@ in {
 
       nautilus
 
-#zotero
+      #zotero
       calibre
 
       wine
@@ -99,6 +101,15 @@ in {
 
       wtype
       tree-sitter
+
+      (pkgs.symlinkJoin {
+        name = "davinci-resolve-xcb";
+        paths = [ pkgs.davinci-resolve ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/davinci-resolve --set QT_QPA_PLATFORM xcb
+        '';
+      })
     ])
     ++ (with pkgs-unstable; [
       nix-output-monitor
@@ -119,5 +130,3 @@ in {
     };
   };
 }
-
-

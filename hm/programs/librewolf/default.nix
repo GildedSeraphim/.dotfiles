@@ -3,9 +3,9 @@
   pkgs,
   config,
   ...
-}: let
-  inherit
-    (lib)
+}:
+let
+  inherit (lib)
     mkIf
     mkEnableOption
     concatStringsSep
@@ -14,7 +14,8 @@
     ;
 
   cfg = config.opt.browser.librewolf;
-in {
+in
+{
   options.opt.browser.librewolf = {
     enable = mkEnableOption "Wether to enable Firefox";
   };
@@ -100,7 +101,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@b"];
+              definedAliases = [ "@b" ];
             };
             "Home Manager Options" = {
               urls = [
@@ -114,7 +115,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@ho"];
+              definedAliases = [ "@ho" ];
             };
             "Nix Packages" = {
               urls = [
@@ -132,7 +133,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@np"];
+              definedAliases = [ "@np" ];
             };
             "YouTube" = {
               urls = [
@@ -146,7 +147,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@yt"];
+              definedAliases = [ "@yt" ];
             };
             "Wikipedia" = {
               urls = [
@@ -160,7 +161,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@w"];
+              definedAliases = [ "@w" ];
             };
 
             "GitHub" = {
@@ -175,7 +176,7 @@ in {
                   ];
                 }
               ];
-              definedAliases = ["@gh"];
+              definedAliases = [ "@gh" ];
             };
           };
           default = "Brave";

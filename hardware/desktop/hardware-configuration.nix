@@ -7,14 +7,25 @@
   pkgs,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_xanmod_latest;
-  boot.initrd.availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-intel" "nvidia-uvm"];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "nvme"
+    "usbhid"
+    "usb_storage"
+    "sd_mod"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [
+    "kvm-intel"
+    "nvidia-uvm"
+  ];
   boot.extraModulePackages = with config.boot.kernelPackages; [
     v4l2loopback
   ];
@@ -27,11 +38,14 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/6E53-C9CE";
     fsType = "vfat";
-    options = ["fmask=0077" "dmask=0077"];
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/e7833e14-0637-44cd-b400-ba436f9c20b1";}
+    { device = "/dev/disk/by-uuid/e7833e14-0637-44cd-b400-ba436f9c20b1"; }
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

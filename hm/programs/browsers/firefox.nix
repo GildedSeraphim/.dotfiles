@@ -3,7 +3,8 @@
   lib,
   inputs,
   ...
-}: {
+}:
+{
   programs.firefox = {
     enable = true;
     package = pkgs.librewolf;
@@ -14,7 +15,7 @@
         privateDefault = "Brave";
         engines = {
           "Brave" = {
-            urls = [{template = "https://search.brave.com/search?q={searchTerms}";}];
+            urls = [ { template = "https://search.brave.com/search?q={searchTerms}"; } ];
           };
           "Bing".metaData.hidden = true;
         };

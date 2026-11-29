@@ -2,11 +2,13 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   inherit (lib) mkIf mkEnableOption;
 
   cfg = config.opt.services.eww;
-in {
+in
+{
   options.opt.services.eww.enable = mkEnableOption "eww";
 
   config = mkIf cfg.enable {

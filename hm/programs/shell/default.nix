@@ -40,7 +40,7 @@
     end
   '';
 
-  programs.fish.shellInit = '''';
+  programs.fish.shellInit = "";
 
   programs.fish.shellAliases = {
     l = "eza -al --group-directories-first";

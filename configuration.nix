@@ -3,7 +3,8 @@
   pkgs-unstable,
   inputs,
   ...
-}: {
+}:
+{
   imports = [
     #./hardware/laptop/hardware-configuration.nix
     #./hardware/laptop/nvidia.nix

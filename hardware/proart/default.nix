@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   imports = [
     ./hardware-configuration.nix
     ./nvidia.nix
@@ -8,7 +8,7 @@
   opt.services.nvidia.enable = false;
   specialisation = {
     nvidia.configuration = {
-      system.nixos.tags = ["nvidia"];
+      system.nixos.tags = [ "nvidia" ];
       opt.services.nvidia.enable = lib.mkForce true;
     };
   };

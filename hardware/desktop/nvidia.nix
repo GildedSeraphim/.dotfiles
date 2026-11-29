@@ -3,11 +3,15 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   #nixpkgs.config.nvidia.acceptLicense = true;
   hardware.graphics = {
     enable = true;
-    extraPackages = with pkgs; [nvidia-vaapi-driver];
+    extraPackages = with pkgs; [
+      nvidia-vaapi-driver
+      intel-compute-runtime
+    ];
   };
 
   environment.systemPackages = with pkgs; [
@@ -26,7 +30,7 @@
     intel-media-driver
   ];
 
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
     modesetting.enable = true;

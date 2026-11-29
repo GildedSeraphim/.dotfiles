@@ -3,11 +3,13 @@
   pkgs,
   lib,
   ...
-}: let
+}:
+let
   inherit (lib) mkIf mkEnableOption;
 
   cfg = config.opt.terminal.foot;
-in {
+in
+{
   options.opt.terminal.foot.enable = mkEnableOption "foot";
   config = mkIf cfg.enable {
     home.sessionVariables.TERMINAL = "foot";

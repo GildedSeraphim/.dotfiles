@@ -4,13 +4,14 @@
   pkgs,
   pkgs-unstable,
   ...
-}: {
+}:
+{
   hardware.cpu.intel.updateMicrocode = true;
   hardware.enableAllFirmware = true;
 
-  boot.kernelParams = ["nvidia-drm.fbdev=1"];
+  boot.kernelParams = [ "nvidia-drm.fbdev=1" ];
 
-  boot.kernelModules = ["coretemp"];
+  boot.kernelModules = [ "coretemp" ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 

@@ -4,7 +4,8 @@
   inputs,
   pkgs-unstable,
   ...
-}: {
+}:
+{
   programs.hyprland = {
     enable = true;
     withUWSM = true;

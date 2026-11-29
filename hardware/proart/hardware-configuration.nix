@@ -8,18 +8,31 @@
   pkgs-unstable,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
   boot.kernelPackages = pkgs-unstable.linuxKernel.packages.linux_xanmod_latest;
   #boot.kernelPackages = pkgs.linuxPackages_6_12;
-  boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "thunderbolt" "usb_storage" "usbhid" "sd_mod" "sdhci_pci"];
-  boot.initrd.kernelModules = ["amdgpu" "asus-wmi" "asus-nb-wmi"];
-  boot.kernelModules = ["kvm-amd"];
-  boot.extraModulePackages = [];
-  boot.blacklistedKernelModules = ["ucsi_acpi"];
+  boot.initrd.availableKernelModules = [
+    "nvme"
+    "xhci_pci"
+    "thunderbolt"
+    "usb_storage"
+    "usbhid"
+    "sd_mod"
+    "sdhci_pci"
+  ];
+  boot.initrd.kernelModules = [
+    "amdgpu"
+    "asus-wmi"
+    "asus-nb-wmi"
+  ];
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.extraModulePackages = [ ];
+  boot.blacklistedKernelModules = [ "ucsi_acpi" ];
 
   boot.initrd.systemd.managerEnvironment = {
     SYSTEMD_BYPASS_HIBERNATION_MEMORY_CHECK = "1";
@@ -33,10 +46,13 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/5E3C-8512";
     fsType = "vfat";
-    options = ["fmask=0022" "dmask=0022"];
+    options = [
+      "fmask=0022"
+      "dmask=0022"
+    ];
   };
 
-  swapDevices = [];
+  swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's

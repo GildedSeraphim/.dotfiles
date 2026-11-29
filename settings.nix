@@ -144,7 +144,6 @@
     ];
   };
 
-
   # DISABLE CUPS DUE TO 9.9 CVE
   #services.printing.browsed.enable = false;
   services.avahi.enable = lib.mkForce false;
