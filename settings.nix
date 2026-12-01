@@ -48,8 +48,14 @@
 
   nix.settings.auto-optimise-store = true;
   nix.settings = {
-    substituters = [ "https://hyprland.cachix.org" ];
-    trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
+    substituters = [ 
+      "https://hyprland.cachix.org" 
+      "https://cache.manic.systems"
+    ];
+    trusted-public-keys = [ 
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" 
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+    ];
   };
   environment.sessionVariables = {
     NH_FLAKE = "/home/sn/.dotfiles";
@@ -139,6 +145,7 @@
       "libvirt"
       "uinput"
       "usbmux"
+      "input"
     ];
     packages = with pkgs; [
     ];

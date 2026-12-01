@@ -97,7 +97,6 @@ in
       deadlock-mod-manager
       pom
       scope-tui
-      legcord
 
       wtype
       tree-sitter
@@ -125,7 +124,7 @@ in
     profiles.default = {
       sine.enable = true;
       sine.mods = [
-        "Arc 2.0"
+        "Arc-2.0"
       ];
     };
   };

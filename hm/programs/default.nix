@@ -27,6 +27,7 @@
     ./ghostty
     # ./obs
     ./fastfetch
+    ./nixcord
     # ./ghostty
     # ./librewolf
     #   ./zed

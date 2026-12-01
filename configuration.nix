@@ -72,12 +72,14 @@
     ++ (with pkgs-unstable; [
       #ollama-cuda
     ]);
+  programs.tack.enable = true;
+  disabledModules = [ "programs/tack.nix" ];
   services.open-webui = {
     enable = false;
     #localhost/8080
   };
   hardware.opentabletdriver = {
-    enable = false;
+    enable = true;
     daemon.enable = true;
   };
 }
