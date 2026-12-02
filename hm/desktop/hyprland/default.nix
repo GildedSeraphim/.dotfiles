@@ -301,7 +301,7 @@ in
       };
 
       monitor = [
-        # "HDMI-A-1,2560x1440@60.00,-2560x0,auto"
+        # "HDMI-A-1,2560x1440@60.00,auto,auto"
         # "DP-3,2560x1440@144,2560x0,auto"
         # "Unknown-1,630x350,-2560x-1440,auto"
         {
@@ -319,8 +319,8 @@ in
         # "eDP-1, disabled"
         {
           output = "HDMI-A-1";
-          mode = "1280x1024@60";
-          position = "-1280x0";
+          mode = "2560x1440@60";
+          position = "auto";
           scale = "auto";
         }
       ];
