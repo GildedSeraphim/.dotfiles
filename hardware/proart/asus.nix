@@ -28,7 +28,13 @@
     };
   };
   hardware.asus-dialpad-driver = {
-    enable = false;
+    enable = true;
+    sessionTypes = ["wayland"];
+    daemon.enable = true;
     layout = "proartp16";
+    environment = {
+      LOG = "DEBUG";
+      XDG_SESSION_TYPE = "wayland";
+    };
   };
 }

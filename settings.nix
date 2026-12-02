@@ -146,6 +146,7 @@
       "uinput"
       "usbmux"
       "input"
+      "i2c"
     ];
     packages = with pkgs; [
     ];

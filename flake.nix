@@ -105,7 +105,12 @@
             #nixos-hardware.nixosModules.asus-zephyrus-ga401
             ./configuration.nix
             inputs.sops-nix.nixosModules.sops
-            inputs.asus-dialpad-driver.nixosModules.default
+            ({ ... }: {
+                  nixpkgs.overlays = [
+                    inputs.asus-dialpad-driver.overlays.default
+                  ];
+                })
+                inputs.asus-dialpad-driver.nixosModules.default
             inputs.thyx.nixosModules.default
             inputs.tack.nixosModules.default
             inputs.deadlock-api-ingest.nixosModules.default
