@@ -4,12 +4,14 @@
     "apple-fonts": "github:Lyndeno/apple-fonts.nix",
     "asus-dialpad-driver": "github:asus-linux-drivers/asus-dialpad-driver",
     "deadlock-api-ingest": "github:deadlock-api/deadlock-api-ingest",
+    "eacnix": "github:samos667/eacnix",
     "home-manager": "github:nix-community/home-manager/master",
     "hyprland": "git+https://github.com/hyprwm/Hyprland?submodules=1",
     "hyprland-easymotion": "github:zakk4223/hyprland-easymotion",
     "hyprland-plugins": "github:hyprwm/hyprland-plugins",
     "hyprlux": "github:amadejkastelic/Hyprlux",
     "keydial": "github:Triforcey/huion-keydial-mini-uinput",
+    "lanzaboote": "github:nix-community/lanzaboote",
     "neovim": "github:GildedSeraphim/nvim",
     "nix-colors": "github:misterio77/nix-colors",
     "nixcord": "github:4evy/nixcord",
@@ -69,6 +71,15 @@
     "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
     "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
     "lastModified": 1791244623
+  },
+  "eacnix": {
+    "type": "github",
+    "owner": "samos667",
+    "repo": "eacnix",
+    "rev": "f9b97b448fa2e8cb806f3ba542bdb75addc94dcb",
+    "narHash": "sha256-Iad9thJ9RM9z6KajIDRjHrHd0lEMm4GWqPjDS2oTL5U=",
+    "lastModified": 1795112413,
+    "public": true
   },
   "fenix": {
     "type": "github",
@@ -140,6 +151,17 @@
     "narHash": "sha256-UjBjJO8sYc4ia17+UtndbEyQ1V9kFkyJjdYGQXqZHGA=",
     "lastModified": 1792171870,
     "public": true
+  },
+  "lanzaboote": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "lanzaboote",
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
   },
   "neovim": {
     "type": "github",

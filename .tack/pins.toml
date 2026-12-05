@@ -156,3 +156,11 @@ url = "github:Triforcey/huion-keydial-mini-uinput"
 
 [inputs.nixcord]
 url = "github:4evy/nixcord"
+
+[inputs.lanzaboote]
+url = "github:nix-community/lanzaboote"
+tag = "v{version}"
+
+[inputs.eacnix]
+url = "github:samos667/eacnix"
+

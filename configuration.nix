@@ -6,20 +6,14 @@
 }:
 {
   imports = [
-    #./hardware/laptop/hardware-configuration.nix
-    #./hardware/laptop/nvidia.nix
-    #./hardware/laptop/laptop.nix
-    ./hardware/desktop/nvidia.nix
-    ./hardware/desktop/hardware-configuration.nix
+    ./hardware/desktop
+#./hardware/desktop/nvidia.nix
+#./hardware/desktop/hardware-configuration.nix
     ./settings.nix
     ./fonts.nix
     ./hyprland.nix
     ./network.nix
     ./audio.nix
-    #./hardware/rog-strix/laptop.nix
-    #./hardware/rog-strix/nvidia.nix
-    #./hardware/rog-strix/hardware-configuration.nix
-    #./hardware/keyboard
     #./hardware/proart
   ];
   programs.nix-ld.enable = true;
