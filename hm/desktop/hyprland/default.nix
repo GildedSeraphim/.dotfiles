@@ -209,6 +209,7 @@ in
   ];
 
   services.swayosd.enable = true;
+  services.hyprpolkitagent.enable = true;
 
   wayland.windowManager.hyprland.xwayland.enable = true;
   wayland.windowManager.hyprland = {
