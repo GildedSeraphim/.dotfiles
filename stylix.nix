@@ -34,7 +34,7 @@ in
       package = dotmatrix;
     };
     sansSerif = {
-      name = "DotMatrix Sans";
+      name = "DotMatrix Mono";
       package = dotmatrix;
     };
     serif = {

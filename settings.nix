@@ -18,7 +18,7 @@ let
     done
 
     # optional NixOS logo
-    #  cp ${pkgs.nixos-icons}/share/icons/hicolor/96x96/apps/nix-snowflake-white.png $dir/watermark.png
+    cp ${pkgs.nixos-icons}/share/icons/hicolor/96x96/apps/nix-snowflake-white.png $dir/watermark.png
 
     substituteInPlace $dir/ado.plymouth \
       --replace-fail /usr/share/plymouth/themes/ado $dir
