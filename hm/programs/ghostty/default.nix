@@ -19,6 +19,7 @@ in
         window-padding-x = "10, 10";
         window-padding-y = "10";
         adjust-cursor-thickness = "2";
+        #custom-shader = "${./crt.glsl}";
       };
     };
   };

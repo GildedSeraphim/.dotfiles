@@ -135,9 +135,6 @@ url = "github:danth/stylix"
 [inputs.tack]
 url = "github:manic-systems/tack"
 
-[inputs.thyx]
-url = "github:rccyx/thyx"
-
 [inputs.winapps]
 url = "github:winapps-org/winapps"
 

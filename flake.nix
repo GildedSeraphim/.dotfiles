@@ -111,15 +111,11 @@
                   ];
                 })
                 inputs.asus-dialpad-driver.nixosModules.default
-            inputs.thyx.nixosModules.default
             inputs.tack.nixosModules.default
             inputs.deadlock-api-ingest.nixosModules.default
             inputs.keydial.nixosModules.default
             { 
               services.huion-keydial-mini.enable = true;
-              services.displayManager.sddm.thyx.enable = true;
-              services.displayManager.sddm.wayland.enable = true;
-              services.displayManager.sddm.theme = "thyx";
               services.deadlock-api-ingest = {
                 enable = true;
                 # IMPORTANT: Set this to the user who has Steam installed

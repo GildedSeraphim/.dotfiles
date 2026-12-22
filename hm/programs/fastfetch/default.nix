@@ -4,7 +4,7 @@
     	{
         "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     		"logo": {
-    			"type": "sixel",
+    			"type": "kitty-direct",
     			"source": "/home/sn/.dotfiles/hm/programs/fastfetch/rtr4.png",
     			"width": 34,
     			"height": 17

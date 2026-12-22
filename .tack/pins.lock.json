@@ -23,7 +23,6 @@
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "stylix": "github:danth/stylix",
     "tack": "github:manic-systems/tack",
-    "thyx": "github:rccyx/thyx",
     "winapps": "github:winapps-org/winapps",
     "xremap-flake": "github:xremap/nix-flake",
     "zen": "github:0xc000022070/zen-browser-flake"
@@ -276,15 +275,6 @@
     "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
     "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
     "lastModified": 1796864130,
-    "public": true
-  },
-  "thyx": {
-    "type": "github",
-    "owner": "rccyx",
-    "repo": "thyx",
-    "rev": "68a0d7d9617ae8b110490810993005131bfa1f21",
-    "narHash": "sha256-JB132Bwzq6UpXP5y6slNAYE00q8qJdyTRUzaiUpGbqw=",
-    "lastModified": 1782491382,
     "public": true
   },
   "winapps": {

@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./hardware/desktop
+    #./hardware/desktop
 #./hardware/desktop/nvidia.nix
 #./hardware/desktop/hardware-configuration.nix
     ./settings.nix
@@ -14,7 +14,7 @@
     ./hyprland.nix
     ./network.nix
     ./audio.nix
-    #./hardware/proart
+    ./hardware/proart
   ];
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
