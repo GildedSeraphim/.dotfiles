@@ -215,6 +215,8 @@ in
   wayland.windowManager.hyprland = {
     configType = "lua";
     enable = true;
+    package = null;
+    portalPackage = null;
 
     plugins = [
       #      inputs.hyprland-plugins.packages."${pkgs.system}".hyprbars

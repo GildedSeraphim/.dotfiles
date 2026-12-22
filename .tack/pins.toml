@@ -161,3 +161,7 @@ tag = "v{version}"
 [inputs.eacnix]
 url = "github:samos667/eacnix"
 
+[inputs.ado-plymouth]
+url = "github:RickEves/ado-plymouth"
+type = "fetch"
+

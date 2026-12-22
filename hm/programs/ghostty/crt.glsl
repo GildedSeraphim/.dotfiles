@@ -26,7 +26,10 @@ const float SCANLINE_DENSITY = 0.25;     // Density/thickness of scanlines (defa
 
 // Dot Matrix Settings
 const float MASK_INTENSITY = 0;          // Strength of the dot pattern (default: 0.3)
-const float MASK_SIZE = 1.0;             // Size of the dots (default: 1.0)
+const float MASK_SIZE = 0.0;             // Size of the dots (default: 1.0)
+
+// Curvature Settings 
+const float CURVATURE = 0.00;            // Strength of the Curvature (default: 0.03)
 
 //-----------------------------------------------------------------------------
 // Color Space Conversion Functions
@@ -129,6 +132,17 @@ float offsetFunction(float iTime) {
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord.xy / iResolution.xy;
+
+    // Barrel distortion
+    vec2 p = uv * 2.0 - 1.0;                 // center is (0, 0)
+    p *= 1.0 + CURVATURE * (p.yx * p.yx);    // push edges outward
+    uv = p * 0.5 + 0.5;
+
+    // Outside the curved screen: draw the border and skip everything else
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        fragColor = vec4(0.0, 0.0, 0.0, GLOBAL_OPACITY);
+        return;
+    }
 
     // Apply Chromatic Aberration with alpha
     float amount = offsetFunction(iTime);

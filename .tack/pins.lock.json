@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "ado-plymouth": "github:RickEves/ado-plymouth",
     "ags": "github:aylur/ags",
     "apple-fonts": "github:Lyndeno/apple-fonts.nix",
     "asus-dialpad-driver": "github:asus-linux-drivers/asus-dialpad-driver",
@@ -26,6 +27,15 @@
     "winapps": "github:winapps-org/winapps",
     "xremap-flake": "github:xremap/nix-flake",
     "zen": "github:0xc000022070/zen-browser-flake"
+  },
+  "ado-plymouth": {
+    "type": "github",
+    "owner": "RickEves",
+    "repo": "ado-plymouth",
+    "rev": "f23361d01962df4d02b39cb8a92ba0af1988213e",
+    "narHash": "sha256-hohbXy2X6F7go62SrbGbZKDz8UoBNmnp9gM9zz9GXLs=",
+    "lastModified": 1797465770,
+    "public": true
   },
   "ags": {
     "type": "github",

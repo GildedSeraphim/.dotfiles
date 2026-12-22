@@ -6,9 +6,38 @@
   inputs,
   ...
 }:
+let
+  ado = pkgs.runCommand "ado-plymouth" { } ''
+    dir=$out/share/plymouth/themes/ado
+    mkdir -p $dir
+    cp ${inputs.ado-plymouth}/*.png ${inputs.ado-plymouth}/ado.plymouth $dir/
+
+    # password prompt graphics, borrowed from the spinner theme
+    for f in bullet capslock entry keyboard keymap-render lock; do
+      cp ${pkgs.plymouth}/share/plymouth/themes/spinner/$f.png $dir/
+    done
+
+    # optional NixOS logo
+    #  cp ${pkgs.nixos-icons}/share/icons/hicolor/96x96/apps/nix-snowflake-white.png $dir/watermark.png
+
+    substituteInPlace $dir/ado.plymouth \
+      --replace-fail /usr/share/plymouth/themes/ado $dir
+  '';
+in
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    plymouth = {
+      enable = true;
+      theme = "ado";  # vendor logo with a spinner
+      themePackages = [ado];
+    };
+  
+    # hide most boot messages
+    consoleLogLevel = 3;
+    kernelParams = [ "quiet" "udev.log_level=3" ];
+  };
 
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
   # nix.gc = {
