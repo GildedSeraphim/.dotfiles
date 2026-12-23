@@ -6,7 +6,8 @@
   ...
 }:
 let
-  theme = "ayu-dark";
+  #theme = "ayu-dark";
+  theme = "saga";
   th = "${pkgs.base16-schemes}/share/themes/${theme}.yaml";
   wallpaper = ./wal/orbs.jpg;
   dotmatrix = pkgs.callPackage ./dotmatrix-font.nix { };
@@ -34,7 +35,7 @@ in
       package = dotmatrix;
     };
     sansSerif = {
-      name = "DotMatrix Mono";
+      name = "DotMatrix Mono SemiExpanded";
       package = dotmatrix;
     };
     serif = {
@@ -45,7 +46,10 @@ in
 
   stylix.targets = {
     hyprlock.enable = false;
-    neovim.enable = true;
+    neovim = {
+      enable = true;
+      plugin = "base16-nvim";
+    };
     spicetify.enable = false;
     tmux.enable = true;
     zen-browser.profileNames = [ "default" ];

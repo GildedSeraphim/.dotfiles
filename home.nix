@@ -101,6 +101,9 @@ in
       wtype
       tree-sitter
       reaperfm
+      kuro
+      
+      kew
 
       (pkgs.symlinkJoin {
         name = "davinci-resolve-xcb";

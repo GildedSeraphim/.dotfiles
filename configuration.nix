@@ -66,6 +66,8 @@
     ++ (with pkgs-unstable; [
       #ollama-cuda
     ]);
+
+
   programs.tack.enable = true;
   disabledModules = [ "programs/tack.nix" ];
   services.open-webui = {

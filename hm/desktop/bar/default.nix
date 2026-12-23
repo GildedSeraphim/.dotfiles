@@ -62,7 +62,7 @@ in
           on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
           on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
           format-icons = {
-            "special" = "";
+            "special:magic" = "";
           };
         };
 

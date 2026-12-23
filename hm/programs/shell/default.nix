@@ -16,6 +16,7 @@
   home.packages = with pkgs; [
     pfetch
     onefetch
+    bat
   ];
 
   programs.fish.enable = true;
@@ -47,6 +48,7 @@
     cd = "z";
     ls = "eza --group-directories-first";
     ll = "eza -l --group-directories-first";
+    cat = "bat";
     ".." = "cd ..";
     "dot" = "cd /home/sn/.dotfiles/";
     "neo" = "nitch";
