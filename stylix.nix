@@ -6,8 +6,7 @@
   ...
 }:
 let
-  #theme = "ayu-dark";
-  theme = "saga";
+  theme = "ayu-dark";
   th = "${pkgs.base16-schemes}/share/themes/${theme}.yaml";
   wallpaper = ./wal/orbs.jpg;
   dotmatrix = pkgs.callPackage ./dotmatrix-font.nix { };
