@@ -1,0 +1,21 @@
+system: "base16"
+name: "Evergarden Winter"
+author: "Evergarden (https://evergarden.moe)"
+variant: "dark"
+palette:
+  base00: "#1e2528" # base
+  base01: "#262f33" # surface0
+  base02: "#374145" # surface1
+  base03: "#6f8788" # overlay1
+  base04: "#96b4aa" # subtext0
+  base05: "#f8f9e8" # text
+  base06: "#f8f9e8" # text
+  base07: "#fae6ef" # cherry
+  base08: "#f57f82" # red
+  base09: "#f7a182" # orange
+  base0A: "#f5d098" # yellow
+  base0B: "#cbe3b3" # green
+  base0C: "#b3e6db" # skye
+  base0D: "#b2caed" # blue
+  base0E: "#f3c0e5" # pink
+  base0F: "#dbe6af" # lime
