@@ -9,7 +9,7 @@
         let
           browser = [ "zen-beta.desktop" ];
           fileManager = [ "org.gnome.Nautilus.desktop" ];
-          editor = [ "vscodium.desktop" ];
+          editor = [ "neovim.desktop" ];
           player = [ "vlc.desktop" ];
           viewer = [ "nsxiv.desktop" ];
           reader = [ "org.pwmt.zathura.desktop" ];

@@ -18,7 +18,7 @@ in
   ];
 
   stylix.enable = true;
-  stylix.polarity = "light";
+  stylix.polarity = "dark";
 
   stylix.base16Scheme = "${th}";
 
