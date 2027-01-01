@@ -67,6 +67,8 @@
       #ollama-cuda
     ]);
 
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
 
   programs.tack.enable = true;
   disabledModules = [ "programs/tack.nix" ];

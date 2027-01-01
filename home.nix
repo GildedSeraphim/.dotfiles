@@ -104,6 +104,7 @@ in
       kuro
       
       kew
+      kitty
 
       (pkgs.symlinkJoin {
         name = "davinci-resolve-xcb";
@@ -122,13 +123,15 @@ in
   fonts.fontconfig.enable = true;
   programs.home-manager.enable = true;
 
+  services.udiskie.enable = true;
+
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
     profiles.default = {
       sine.enable = true;
       sine.mods = [
-        "Arc-2.0"
+        "Unfold-Zen"
       ];
     };
   };

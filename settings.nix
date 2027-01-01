@@ -125,9 +125,9 @@ in
   ];
 
   #  services.devmon.enable = true;
-  # services.udisks2.enable = true;
+   services.udisks2.enable = true;
   # programs.xfconf.enable = true;
-  # services.gvfs.enable = true;
+   services.gvfs.enable = true;
   # services.tumbler.enable = true;
 
   hardware.bluetooth.enable = true;

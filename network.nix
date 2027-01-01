@@ -55,10 +55,10 @@
 
     resolvconf.enable = true; # Don't auto-generate /etc/resolv.conf
 
-    useDHCP = lib.mkForce true;
+    useDHCP = lib.mkkForce false;
 
     dhcpcd = {
-      enable = lib.mkForce true;
+      enable = lib.mkForce false;
       extraConfig = ''
         nohook resolv.conf
       '';

@@ -417,6 +417,7 @@ in
         (execNow "${pkgs.easyeffects}/bin/easyeffects --gapplication-service")
         (execNow "wl-paste --type text --watch cliphist store")
         (execNow "rog-control-center")
+        (execNow ''qs -p ~/Github/unfold'')
       ];
 
       # -----------------------------------------------------------------
@@ -426,14 +427,15 @@ in
       bind = [
         (bind "${mod} + B" (exec "zen-beta"))
         (bind "${mod} + Return" (exec "ghostty"))
-        (bind "${mod} + R" (exec "rofi -show drun"))
+        #(bind "${mod} + R" (exec "rofi -show drun"))
+        (bind "${mod} + R" ''hl.dsp.exec_cmd("qs -p ~/Github/unfold ipc call launcher toggle")'')
         (bind "${mod} + SHIFT + R" (exec "rofi -show run"))
         (bind "${mod} + F" ''hl.dsp.window.float({ action = "toggle" })'')
         (bind "${mod} + SHIFT + F" "hl.dsp.window.fullscreen({ mode = 0 })")
         (bind "${mod} + Q" "hl.dsp.window.close()")
         (bind "${mod} + W" (exec "mako"))
         (bind "${mod} + SHIFT + L" (exec "hyprlock"))
-        (bind "${mod} + D" (exec "legcord"))
+        (bind "${mod} + D" (exec "discord"))
         (bind "${mod} + K" (exec "hyprctl kill"))
         # (bind "${mod} + TAB" ...) -- "overview:toggle" was already
         # disabled in your original and I couldn't confirm a lua
