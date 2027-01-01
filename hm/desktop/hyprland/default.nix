@@ -417,7 +417,7 @@ in
         (execNow "${pkgs.easyeffects}/bin/easyeffects --gapplication-service")
         (execNow "wl-paste --type text --watch cliphist store")
         (execNow "rog-control-center")
-        (execNow ''qs -p ~/Github/unfold'')
+        #(execNow ''qs -p ~/Github/unfold'')
       ];
 
       # -----------------------------------------------------------------
@@ -427,8 +427,8 @@ in
       bind = [
         (bind "${mod} + B" (exec "zen-beta"))
         (bind "${mod} + Return" (exec "ghostty"))
-        #(bind "${mod} + R" (exec "rofi -show drun"))
-        (bind "${mod} + R" ''hl.dsp.exec_cmd("qs -p ~/Github/unfold ipc call launcher toggle")'')
+        (bind "${mod} + R" (exec "rofi -show drun"))
+        #(bind "${mod} + R" ''hl.dsp.exec_cmd("qs -p ~/Github/unfold ipc call launcher toggle")'')
         (bind "${mod} + SHIFT + R" (exec "rofi -show run"))
         (bind "${mod} + F" ''hl.dsp.window.float({ action = "toggle" })'')
         (bind "${mod} + SHIFT + F" "hl.dsp.window.fullscreen({ mode = 0 })")

@@ -8,6 +8,6 @@
     ./test
     ./quickshell
   ];
-  opt.services.waybar.enable = false;
+  opt.services.waybar.enable = true;
   opt.lock.hyprlock.enable = true;
 }
